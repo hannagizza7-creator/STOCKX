@@ -1,0 +1,4 @@
+window.CipherUI={
+ rail(text,rails){let grid=RailFence.visualize(text,rails);return `<div class="visual-grid" style="grid-template-columns:repeat(${Math.max(1,text.length)},minmax(24px,1fr))">${grid.flat().map(c=>`<div class="visual-cell ${c?'highlight':''}">${c||'·'}</div>`).join('')}</div>`},
+ column(text,key){let v=Columnar.visualize(text,key);return `<div class="visual-grid" style="grid-template-columns:repeat(${key.length},minmax(28px,1fr))">${[...key.toUpperCase()].map((c,i)=>`<div class="visual-cell highlight">${c}<small style="display:block">${v.order.indexOf(i)+1}</small></div>`).join('')}${v.grid.flat().map(c=>`<div class="visual-cell">${c||'·'}</div>`).join('')}</div>`}
+};

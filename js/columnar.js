@@ -1,0 +1,6 @@
+window.Columnar={
+ order(key){return [...key.toUpperCase()].map((c,i)=>({c,i})).sort((a,b)=>a.c.localeCompare(b.c)||a.i-b.i).map(x=>x.i)},
+ encrypt(text,key){key=String(key||'KEY').replace(/\s/g,'').toUpperCase();if(!key)throw Error('Key wajib diisi');let cols=key.length,rows=Math.ceil(text.length/cols),grid=Array.from({length:rows},(_,r)=>Array.from({length:cols},(_,c)=>text[r*cols+c]??''));return this.order(key).map(c=>grid.map(row=>row[c]).join('')).join('')},
+ decrypt(cipher,key){key=String(key||'KEY').replace(/\s/g,'').toUpperCase();if(!key)throw Error('Key wajib diisi');let cols=key.length,rows=Math.ceil(cipher.length/cols),rem=cipher.length%cols,heights=Array(cols).fill(rows);if(rem)for(let c=rem;c<cols;c++)heights[c]=Math.max(0,rows-1);let columns=Array(cols),p=0;this.order(key).forEach(c=>{columns[c]=cipher.slice(p,p+heights[c]).split('');p+=heights[c]});let out='';for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)out+=columns[c][r]||'';return out},
+ visualize(text,key){key=String(key||'KEY').replace(/\s/g,'').toUpperCase();let cols=key.length,rows=Math.ceil(text.length/cols);return {order:this.order(key),grid:Array.from({length:rows},(_,r)=>Array.from({length:cols},(_,c)=>text[r*cols+c]||''))}}
+};

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1110"><title>STOCKX — Trade Smart. Decode Different.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/themes.css"><link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" data-page="dashboard"><span class="brand-mark">S</span><span>STOCK<span class="accent">X</span><small>TRADE SMART. DECODE DIFFERENT.</small></span></a>
+    <div class="side-label" data-i18n="workspace">WORKSPACE</div>
+    <nav class="nav-list">
+      <button class="nav-item active" data-page="dashboard"><span>◫</span><span data-i18n="dashboard">Dashboard</span></button>
+      <button class="nav-item" data-page="market"><span>⌁</span><span data-i18n="market">Market</span></button>
+      <button class="nav-item" data-page="watchlist"><span>☆</span><span>Watchlist</span></button>
+      <button class="nav-item" data-page="portfolio"><span>▥</span><span>Portfolio</span></button>
+      <button class="nav-item" data-page="transactions"><span>↔</span><span data-i18n="transactions">Transactions</span></button>
+    </nav>
+    <div class="side-label">SPECIAL FEATURES</div>
+    <nav class="nav-list"><button class="nav-item" data-page="cipher"><span>⌘</span><span>Cipher Center</span></button></nav>
+    <div class="sidebar-bottom">
+      <div class="demo-chip"><span class="pulse"></span><div><b>PAPER TRADING</b><small>Virtual funds only</small></div></div>
+      <button class="nav-item" data-page="settings"><span>⚙</span><span data-i18n="settings">Settings</span></button>
+      <div class="user-mini"><div class="avatar">GX</div><div><b id="user-name">Guest Trader</b><small>Demo account</small></div><span class="online-dot"></span></div>
+    </div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar">
+      <button class="mobile-menu" id="menu-toggle" aria-label="Open menu">☰</button>
+      <div class="breadcrumb"><span>STOCKX</span><i>/</i><b id="current-section">Dashboard</b></div>
+      <div class="top-actions"><span class="market-status"><i></i> Paper market</span><button class="icon-btn" id="theme-toggle" title="Toggle theme">◐</button><button class="icon-btn" id="lang-toggle" title="Change language">ID</button><button class="profile-btn"><span class="avatar small">GX</span><span>Guest</span><span>⌄</span></button></div>
+    </header>
+    <div id="app-content" class="content"></div>
+    <footer class="footer-note">STOCKX Paper Trading is an educational simulation. No real securities are bought or sold. Virtual funds and synthetic market values only.</footer>
+  </main>
+</div>
+<div id="toast-root" class="toast-root"></div>
+<div id="modal-root"></div>
+<script src="js/storage.js"></script><script src="js/rail-fence.js"></script><script src="js/columnar.js"></script><script src="js/clue-generator.js"></script><script src="js/cipher-visualizer.js"></script><script src="js/chart.js"></script><script src="js/market.js"></script><script src="js/portfolio.js"></script><script src="js/transaction.js"></script><script src="js/buy.js"></script><script src="js/sell.js"></script><script src="js/whatsapp.js"></script><script src="js/settings.js"></script><script src="js/dashboard.js"></script><script src="js/app.js"></script><script src="js/advanced-paper.js"></script>
+</body></html>

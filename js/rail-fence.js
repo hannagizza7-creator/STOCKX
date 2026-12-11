@@ -1,0 +1,5 @@
+window.RailFence={
+ encrypt(text,rails){rails=Math.max(2,Math.floor(Number(rails)||2));if(rails>=text.length)return text;let rows=Array.from({length:rails},()=>[]),r=0,dir=1;for(const ch of text){rows[r].push(ch);if(r===0)dir=1;else if(r===rails-1)dir=-1;r+=dir}return rows.flat().join('')},
+ decrypt(cipher,rails){rails=Math.max(2,Math.floor(Number(rails)||2));if(rails>=cipher.length)return cipher;let pattern=[],r=0,d=1;for(let i=0;i<cipher.length;i++){pattern.push(r);if(r===0)d=1;else if(r===rails-1)d=-1;r+=d}let counts=Array(rails).fill(0);pattern.forEach(x=>counts[x]++);let chunks=[],p=0;counts.forEach(n=>{chunks.push(cipher.slice(p,p+n).split(''));p+=n});let idx=Array(rails).fill(0);return pattern.map(row=>chunks[row][idx[row]++]).join('')},
+ visualize(text,rails){rails=Math.max(2,Number(rails)||2);let a=Array.from({length:rails},()=>Array(text.length).fill(''));let r=0,d=1;[...text].forEach((c,i)=>{a[r][i]=c;if(r===0)d=1;else if(r===rails-1)d=-1;r+=d});return a}
+};

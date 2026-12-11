@@ -1,0 +1,6 @@
+<?php
+final class Columnar {
+ private static function order(string $key): array {$a=str_split(strtoupper(preg_replace('/\s+/','',$key)));$idx=array_keys($a);usort($idx,fn($x,$y)=>($a[$x]<=>$a[$y])?:($x<=>$y));return $idx;}
+ public static function encrypt(string $text,string $key): string {$key=strtoupper(preg_replace('/\s+/','',$key));if($key==='')throw new InvalidArgumentException('Key required');$n=strlen($key);$out='';foreach(self::order($key) as $c)for($i=$c;$i<strlen($text);$i+=$n)$out.=$text[$i];return $out;}
+ public static function decrypt(string $cipher,string $key): string {$key=strtoupper(preg_replace('/\s+/','',$key));if($key==='')throw new InvalidArgumentException('Key required');$n=strlen($key);$len=strlen($cipher);$rows=(int)ceil($len/$n);$rem=$len%$n;$cols=array_fill(0,$n,'');$p=0;foreach(self::order($key) as $c){$h=$rem===0?$rows:($c<$rem?$rows:$rows-1);$cols[$c]=substr($cipher,$p,$h);$p+=$h;}$out='';for($r=0;$r<$rows;$r++)for($c=0;$c<$n;$c++)$out.=$cols[$c][$r]??'';return $out;}
+}
